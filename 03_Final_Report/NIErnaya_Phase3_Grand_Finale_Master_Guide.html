@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project NIErnaya — Phase 3 Grand Finale Master Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1e293b; background: #ffffff; line-height: 1.5; font-size: 10pt; margin: 0; padding: 0;
+  }
+  h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; color: #0f172a; font-weight: 700; line-height: 1.25; margin-top: 1.2em; margin-bottom: 0.45em; }
+  h1 { font-size: 18pt; color: #0369a1; border-bottom: 3px solid #0284c7; padding-bottom: 6px; margin-top: 0; }
+  h2 { font-size: 13.5pt; color: #0f172a; border-bottom: 1.5px solid #cbd5e1; padding-bottom: 4px; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #0284c7; page-break-after: avoid; }
+  p, li { font-size: 9.8pt; color: #334155; }
+  strong { color: #0f172a; }
+  blockquote {
+    background: #eff6ff; border-left: 4px solid #0284c7; margin: 10px 0; padding: 8px 14px;
+    color: #1e293b; border-radius: 0 6px 6px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 8.8pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 8.5pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #0369a1; }
+  hr { border: 0; height: 1px; background: #e2e8f0; margin: 16px 0; }
+  li { page-break-inside: avoid; margin-bottom: 3px; }
+</style>
+</head>
+<body>
+<h1 id="project-niernaya-phase-3-grand-finale-master-preparation-live-demo-guide">Project NIErnaya — Phase 3 Grand Finale Master Preparation &amp; Live Demo Guide</h1>
+<p><strong>Project Title:</strong> Decoding India's Child Malnutrition Triad (NFHS-5 District-Level Analytics &amp; Interactive Intelligence Dashboard)<br />
+<strong>Time Format:</strong> <strong>Strict 15 Minutes Total</strong> — <strong>10:00 Presentation + Live Working Dashboard Demo</strong> | <strong>05:00 Jury Q&amp;A</strong><br />
+<strong>Team Objective:</strong> Every team member must master the entire project (problem statement, dataset, Phase 2 cleaning, EDA, live dashboard, 6 insights, 5 recommendations, and Q&amp;A defense).<br />
+<strong>Live Dashboard URL:</strong> <code>https://study-of-children-malnutrition-tria-six.vercel.app</code><br />
+<strong>Local Native Dashboard:</strong> <code>streamlit run dashboard/app.py</code> (with full interactive choropleth maps &amp; CSV export)</p>
+<hr />
+<h2 id="1-strict-15-minute-grand-finale-choreography-10-min-demo-5-min-qa">1. Strict 15-Minute Grand Finale Choreography (10-Min Demo + 5-Min Q&amp;A)</h2>
+<blockquote>
+<p><strong>CRITICAL RULE:</strong> Do NOT rely only on PowerPoint screenshots. Present the narrative concisely, then switch directly into the <strong>live working dashboard</strong> to filter, explore, and prove your findings in real time. Assign a timekeeper to signal at <strong>04:00</strong>, <strong>07:30</strong>, and <strong>09:30</strong> so you finish speaking by <strong>10:00</strong> sharp.</p>
+</blockquote>
+<h3 id="minute-by-minute-run-of-show-0000-1000">Minute-by-Minute Run-of-Show (00:00 – 10:00)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Time Window</th>
+<th style="text-align: center;">Duration</th>
+<th style="text-align: left;">Medium / Screen</th>
+<th style="text-align: left;">What to Show &amp; Do Live</th>
+<th style="text-align: left;">Key Talking Points (Every Member Must Know)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>00:00 – 01:30</strong></td>
+<td style="text-align: center;">1m 30s</td>
+<td style="text-align: left;"><strong>Slides 1–2</strong> (PPTX/HTML)</td>
+<td style="text-align: left;">Introduce Project NIErnaya &amp; define the Child Malnutrition Triad</td>
+<td style="text-align: left;"><strong>Problem:</strong> Under UN SDG 2 (Target 2.2), India faces a triple burden across children under 5: <strong>Stunting</strong> (chronic height-for-age deficit, mean <strong>33.51%</strong>), <strong>Wasting</strong> (acute weight-for-height shock, mean <strong>18.54%</strong>), and <strong>Underweight</strong> (composite weight-for-age, mean <strong>29.50%</strong>). <strong>Objective:</strong> Identify which multi-sectoral drivers explain spatial variation across 706 districts to enable targeted policy decisions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>01:30 – 03:00</strong></td>
+<td style="text-align: center;">1m 30s</td>
+<td style="text-align: left;"><strong>Slide 3</strong> + Switch to <strong>Dashboard → Overview</strong></td>
+<td style="text-align: left;">Show dataset scope (<code>706 districts</code>, <code>37 States/UTs</code>, <code>0% missingness</code>)</td>
+<td style="text-align: left;"><strong>Dataset &amp; Phase 2 Preprocessing:</strong> Official NFHS-5 (2019–21, MoHFW/IIPS), <code>706 × 14</code> factual records (<code>706 × 18</code> engineered). Zero synthetic imputation. <code>0</code> missing analytical cells (<code>65</code> missing <code>district_code</code> belong to post-2011 newly carved districts kept intact). All values verified in <code>[0%, 100%]</code>. <code>123</code> Tukey <code>1.5×IQR</code> outlier flags audited and <strong>retained</strong> because they represent real humanitarian hotspots (e.g., Karimganj 48.0% wasting; Pashchimi Singhbhum 60.6% stunting).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>03:00 – 05:00</strong></td>
+<td style="text-align: center;">2m 00s</td>
+<td style="text-align: left;"><strong>LIVE Dashboard → Geospatial Duality Map</strong></td>
+<td style="text-align: left;">Show <strong>Side-by-Side Stunting vs. Wasting Map</strong>; hover over Bihar/UP and Gujarat/Maharashtra; test <strong>Global State Filter</strong></td>
+<td style="text-align: left;"><strong>Flagship Discovery — The Stunting–Wasting Duality:</strong> Map coverage = <code>637/641 (99.4%)</code> Census polygons (588 name match + 49 Census code fallback). Stunting clusters in the <strong>Eastern/Gangetic belt</strong> (Meghalaya 43.0%, Bihar 42.6%, Jharkhand 40.2%, UP 39.6%), while wasting concentrates in <strong>Western India</strong> (Gujarat 26.1%, Maharashtra 25.8%). Linear correlation between them is only <code>r = +0.224</code> (<code>R² &lt; 5%</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>05:00 – 07:00</strong></td>
+<td style="text-align: center;">2m 00s</td>
+<td style="text-align: left;"><strong>LIVE Dashboard → Correlation Heatmap, EDA Studio &amp; PCA Lab</strong></td>
+<td style="text-align: left;">Toggle <strong>Pearson r / Spearman ρ</strong>; open <strong>EDA Studio</strong> scatter (<code>improved_sanitation_pct</code> vs <code>underweight_pct</code>, then <code>improved_water_pct</code> vs <code>stunting_pct</code>); open <strong>PCA Lab</strong></td>
+<td style="text-align: left;"><strong>EDA &amp; Feature Engineering:</strong> Benjamini–Hochberg FDR adjustment across 21 tests confirms <strong>Improved Sanitation</strong> (<code>r = -0.583</code>) and <strong>Female Literacy</strong> (<code>r = -0.545</code>) as top protective levers, and <strong>Early Marriage</strong> (<code>r = +0.481</code>) as top risk driver. Demonstrate the <strong>Water Access Paradox</strong> (<code>r = -0.037</code>) live on scatter plot (97.0% median ceiling effect + tap vs. purity gap). Show <strong>VIF (1.19–2.50)</strong> proving no multicollinearity. Show <strong>PCA</strong> (<code>62.70%</code> variance in 2 orthogonal axes: PC1 Socioeconomic <code>39.31%</code>, PC2 Clinical Delivery <code>23.39%</code>) + leakage quarantine on Nutritional Burden Index.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>07:00 – 08:30</strong></td>
+<td style="text-align: center;">1m 30s</td>
+<td style="text-align: left;"><strong>LIVE Dashboard → District Explorer &amp; State Deep-Dive</strong></td>
+<td style="text-align: left;">Filter by <strong>Bihar</strong> or <strong>Gujarat</strong>, sort by <strong>Socioeconomic Vulnerability Index (SVI)</strong> or <strong>Stunting</strong>, hover district bars</td>
+<td style="text-align: left;"><strong>Operational Drill-Down:</strong> Show how a District Magistrate or policy planner can search any district, inspect the <strong>Sanitation–Water Gap</strong> (<code>r = +0.507</code> with Underweight) and <strong>Maternal Care Gap</strong> (<code>institutional births 88.7%</code> vs <code>4+ ANC 60.5%</code>), and export filtered CSV data immediately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>08:30 – 10:00</strong></td>
+<td style="text-align: center;">1m 30s</td>
+<td style="text-align: left;"><strong>LIVE Dashboard → Insights &amp; Policy Decisions</strong> (or Slide 16)</td>
+<td style="text-align: left;">Summarize <strong>6 Insights</strong> &amp; <strong>5 Recommendations</strong> clearly</td>
+<td style="text-align: left;">Deliver crisp closing synthesis: bifurcate <strong>POSHAN 2.0</strong> protocols (West = Acute Wasting CMAM; East = Chronic Stunting WASH + Education), converge <strong>SBM-G</strong> with Anganwadi monitoring, incentivize <strong>Class 10+ girls' schooling</strong>, shift <strong>Jal Jeevan Mission</strong> to point-of-use microbial testing, and close the <strong>4+ ANC</strong> gap. End cleanly: <em>"We welcome your questions."</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>10:00 – 15:00</strong></td>
+<td style="text-align: center;">5m 00s</td>
+<td style="text-align: left;"><strong>Open Q&amp;A (Any Team Member)</strong></td>
+<td style="text-align: left;">Keep Dashboard open to prove answers live on screen!</td>
+<td style="text-align: left;">Use Section 7 Q&amp;A Defense Bank below. If asked a factual question, click the exact tab on the live dashboard while answering!</td>
+</tr>
+</tbody>
+</table>
+<h3 id="multi-member-team-role-split-adjust-for-2-3-or-4-members">Multi-Member Team Role Split (Adjust for 2, 3, or 4 Members)</h3>
+<ul>
+<li><strong>For a 3-Member Team:</strong></li>
+<li><strong>Member A (00:00 – 03:00):</strong> Problem Statement, Objectives, Dataset Provenance, Phase 2 Cleaning &amp; Limitations (<code>Slides 1–3 + Dashboard Overview</code>).</li>
+<li><strong>Member B (03:00 – 07:00):</strong> Live Dashboard Demo — Geospatial Duality Map, Correlation Heatmap, EDA Scatter Studio (Water Paradox), Engineered Features &amp; PCA Lab.</li>
+<li><strong>Member C (07:00 – 10:00):</strong> Live Explorer / State Deep-Dive + 6 Insights + 5 Practical Policy Recommendations &amp; Closing.</li>
+<li><strong>For a 4-Member Team:</strong> Split Member B into <strong>B1 (03:00–05:00 Geospatial Map + State Disparities)</strong> and <strong>B2 (05:00–07:00 Correlations, Water Paradox, Feature Engineering &amp; PCA)</strong>.</li>
+<li><strong>Rule #6 Reminder:</strong> Even with split speaking slots, <strong>every member must be able to answer questions on all parts</strong>, because the jury may point to Member A and ask about PCA, or point to Member C and ask about IQR outliers!</li>
+</ul>
+<hr />
+<h2 id="2-core-mastery-sheet-problem-statement-objectives-criteria-1">2. Core Mastery Sheet: Problem Statement &amp; Objectives (Criteria 1)</h2>
+<h3 id="21-original-problem-statement">2.1 Original Problem Statement</h3>
+<p>India carries roughly one-third of the global burden of child undernutrition. Despite sustained economic growth and flagship missions like <strong>POSHAN Abhiyaan</strong>, progress across India's 700+ districts remains deeply uneven across three distinct clinical dimensions known as the <strong>Child Malnutrition Triad</strong> (monitored under <strong>UN SDG 2, Target 2.2</strong> — ending all forms of malnutrition by 2030):
+1. <strong>Stunting (<code>stunting_pct</code>, Height-for-Age Z-score &lt; -2 SD):</strong> Chronic, long-term cumulative growth failure caused by repeated enteric infections and prolonged nutrient deprivation; causes largely irreversible cognitive and physical deficits after age 2.
+2. <strong>Wasting (<code>wasting_pct</code>, Weight-for-Height Z-score &lt; -2 SD):</strong> Acute, rapid-onset nutritional shock carrying immediate elevated mortality risk.
+3. <strong>Underweight (<code>underweight_pct</code>, Weight-for-Age Z-score &lt; -2 SD):</strong> Composite index capturing both chronic linear stunting and acute weight loss.</p>
+<h3 id="22-project-objectives-intended-outcome">2.2 Project Objectives &amp; Intended Outcome</h3>
+<ul>
+<li><strong>Objective 1 (Granularity):</strong> Move beyond misleading state/national averages to audit <strong>all 706 empirical NFHS-5 administrative districts</strong>, the exact operational tier where District Magistrates and Chief Medical Officers deploy funds.</li>
+<li><strong>Objective 2 (Multi-Sectoral Etiology):</strong> Quantify how education, sanitation, drinking water, antenatal care, institutional delivery, child anaemia, and early marriage associate with each dimension of the triad.</li>
+<li><strong>Objective 3 (Feature Engineering &amp; Latent Structure):</strong> Engineer policy-relevant vulnerability indices without target leakage and extract orthogonal latent axes via PCA.</li>
+<li><strong>Intended Outcome:</strong> An open, reproducible <strong>Child Nutrition Intelligence Dashboard</strong> and policy framework enabling regionally targeted, evidence-driven resource allocation instead of one-size-fits-all programming.</li>
+</ul>
+<hr />
+<h2 id="3-dataset-understanding-phase-2-cleaning-limitations-criteria-2">3. Dataset Understanding, Phase 2 Cleaning &amp; Limitations (Criteria 2)</h2>
+<h3 id="31-data-source-exact-dimensions">3.1 Data Source &amp; Exact Dimensions</h3>
+<ul>
+<li><strong>Primary Dataset (<code>nfhs5_india_district_child_malnutrition_factual.csv</code>):</strong> Official <strong>Fifth National Family Health Survey (NFHS-5, 2019–2021)</strong> published by the Ministry of Health and Family Welfare (<strong>MoHFW</strong>) and <strong>IIPS Mumbai</strong>.</li>
+<li><strong>Structure:</strong> <strong>706 rows (districts)</strong> across <strong>37 States/Union Territories</strong> × <strong>14 columns</strong> (<code>district_name</code>, <code>state_name</code>, <code>district_code</code>, <code>state_code</code> + <strong>3 outcomes</strong> + <strong>7 predictors</strong>).</li>
+<li><strong>Engineered Dataset (<code>main_nfhs5_engineered.csv</code>):</strong> <strong>706 rows × 18 columns</strong> (adds 4 composite indices).</li>
+<li><strong>Supplementary Context Datasets:</strong> <code>India.csv</code> (105 survey indicators across 707 rows, kept separate during cleaning review) and <code>India_Change.csv</code> (NFHS-4 vs. NFHS-5 delta checks).</li>
+<li><strong>Geospatial Dataset (<code>Districts.geojson</code> / <code>districts_lite.geojson</code>):</strong> 641 Census 2011 district polygons (<code>637/641 = 99.4%</code> matched using normalized <code>state_name + district_name</code> + Census code fallback).</li>
+</ul>
+<h3 id="32-complete-variable-summary-table-verified-exact-statistics-n-706">3.2 Complete Variable Summary Table (Verified Exact Statistics, n = 706)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: center;">Role</th>
+<th style="text-align: center;">Mean</th>
+<th style="text-align: center;">Median</th>
+<th style="text-align: center;">Std Dev</th>
+<th style="text-align: center;">Min – Max</th>
+<th style="text-align: center;">IQR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>stunting_pct</code></td>
+<td style="text-align: center;">Outcome</td>
+<td style="text-align: center;"><strong>33.51%</strong></td>
+<td style="text-align: center;">32.80%</td>
+<td style="text-align: center;">8.47%</td>
+<td style="text-align: center;">13.2% – 60.6%</td>
+<td style="text-align: center;">11.90</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>wasting_pct</code></td>
+<td style="text-align: center;">Outcome</td>
+<td style="text-align: center;"><strong>18.54%</strong></td>
+<td style="text-align: center;">18.10%</td>
+<td style="text-align: center;">6.48%</td>
+<td style="text-align: center;">4.5% – 48.0%</td>
+<td style="text-align: center;">8.88</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>underweight_pct</code></td>
+<td style="text-align: center;">Outcome</td>
+<td style="text-align: center;"><strong>29.50%</strong></td>
+<td style="text-align: center;">29.35%</td>
+<td style="text-align: center;">9.68%</td>
+<td style="text-align: center;">7.2% – 62.4%</td>
+<td style="text-align: center;">14.10</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>female_literacy_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>73.09%</strong></td>
+<td style="text-align: center;">73.80%</td>
+<td style="text-align: center;">12.72%</td>
+<td style="text-align: center;">37.1% – 99.7%</td>
+<td style="text-align: center;">18.45</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>improved_sanitation_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>71.95%</strong></td>
+<td style="text-align: center;">73.75%</td>
+<td style="text-align: center;">14.30%</td>
+<td style="text-align: center;">29.2% – 99.9%</td>
+<td style="text-align: center;">21.28</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>improved_water_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>93.78%</strong></td>
+<td style="text-align: center;">97.00%</td>
+<td style="text-align: center;">8.66%</td>
+<td style="text-align: center;">41.2% – 100.0%</td>
+<td style="text-align: center;">7.20</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>anc_4plus_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>60.47%</strong></td>
+<td style="text-align: center;">62.40%</td>
+<td style="text-align: center;">20.30%</td>
+<td style="text-align: center;">4.4% – 98.7%</td>
+<td style="text-align: center;">31.08</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>child_anemia_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>65.81%</strong></td>
+<td style="text-align: center;">67.70%</td>
+<td style="text-align: center;">12.07%</td>
+<td style="text-align: center;">24.9% – 95.5%</td>
+<td style="text-align: center;">14.48</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>early_marriage_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>20.67%</strong></td>
+<td style="text-align: center;">18.35%</td>
+<td style="text-align: center;">12.79%</td>
+<td style="text-align: center;">0.0% – 80.9%</td>
+<td style="text-align: center;">17.28</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>institutional_births_pct</code></td>
+<td style="text-align: center;">Predictor</td>
+<td style="text-align: center;"><strong>88.71%</strong></td>
+<td style="text-align: center;">92.20%</td>
+<td style="text-align: center;">11.96%</td>
+<td style="text-align: center;">21.4% – 100.0%</td>
+<td style="text-align: center;">13.68</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-phase-2-data-cleaning-preprocessing-steps-be-ready-to-explain">3.3 Phase 2 Data Cleaning &amp; Preprocessing Steps (Be Ready to Explain!)</h3>
+<ol>
+<li><strong>Zero Synthetic Imputation &amp; Missingness Audit:</strong> <code>0</code> missing analytical cells across all 10 percentage indicators (<code>n = 706</code>). The <code>65</code> missing values recorded in <code>master_audit_summary.csv</code> occur <strong>exclusively in <code>district_code</code></strong> for 65 post-Census-2011 newly created districts (e.g., Telangana/Chhattisgarh bifurcations); these rows were preserved cleanly using composite <code>state_name + district_name</code> keys.</li>
+<li><strong>Duplicate &amp; Range Validation:</strong> <code>0</code> exact duplicate rows and <code>0</code> duplicate composite <code>state|district</code> keys. Every percentage observation passed strict range validation <code>[0.0%, 100.0%]</code>.</li>
+<li><strong>Outlier Screening &amp; Ethical Retention:</strong> Tukey's <code>1.5 × IQR</code> rule flagged <strong>123 extreme values</strong> across the 10 variables (including 3 stunting, 7 wasting, 1 underweight, 57 improved water, 23 child anaemia, 7 early marriage, 24 institutional births, 1 sanitation). <strong>All 123 were deliberately retained</strong> because they reflect real-world humanitarian crises verified against MoHFW factsheets (e.g., <em>Karimganj, Assam = 48.0% wasting</em>; <em>Pashchimi Singhbhum, Jharkhand = 60.6% stunting &amp; 62.4% underweight</em>; <em>Murshidabad, WB = 55.4% early marriage</em>).</li>
+<li><strong>Domain Feature Engineering (with Target Leakage Quarantine):</strong>
+   - <code>socioeconomic_vulnerability_index</code> = <code>(z(early_marriage_pct) - z(female_literacy_pct)) / 2</code> (<code>r = +0.583</code> with Underweight, <code>+0.550</code> with Stunting).
+   - <code>sanitation_water_gap</code> = <code>improved_water_pct - improved_sanitation_pct</code> (<code>r = +0.507</code> with Underweight, <code>+0.433</code> with Stunting).
+   - <code>maternal_care_gap</code> = <code>institutional_births_pct - anc_4plus_pct</code> (<code>r = +0.171</code> with Stunting).
+   - <code>nutritional_burden_index_descriptive_only</code> = <code>(stunting_pct + wasting_pct + underweight_pct) / 3</code> — <strong>strictly quarantined</strong> from predictive feature matrices to prevent data leakage.</li>
+<li><strong>Standardization &amp; PCA:</strong> Z-score standardization ($\mu=0, \sigma=1$) applied strictly to the 7 predictors before PCA.</li>
+</ol>
+<h3 id="34-key-dataset-limitations-must-know-for-qa">3.4 Key Dataset Limitations (Must Know for Q&amp;A!)</h3>
+<ol>
+<li><strong>Cross-Sectional Ecological Design:</strong> NFHS-5 represents a single time-window snapshot at the district aggregate level; correlations reveal <strong>ecological associations</strong>, not individual-level causal proofs (<strong>avoid the ecological fallacy</strong>).</li>
+<li><strong>Unweighted District Averages:</strong> State summaries are equal-weighted averages of administrative districts rather than child-population-weighted national prevalence.</li>
+<li><strong>Indicator Measurement Limits:</strong> Metrics like <code>improved_water_pct</code> measure physical source proximity (tap/tubewell), not point-of-use microbial safety (coliform contamination).</li>
+<li><strong>Geographic Boundary Drift:</strong> 65 newly created districts post-2011 lack Census 2011 boundaries in standard shapefiles (<code>637/641 = 99.4%</code> GeoJSON coverage achieved via name + Census code fallback).</li>
+</ol>
+<hr />
+<h2 id="4-exploratory-data-analysis-statistical-methods-criteria-3">4. Exploratory Data Analysis &amp; Statistical Methods (Criteria 3)</h2>
+<ul>
+<li><strong>Parametric + Non-Parametric Dual Screening:</strong> Computed both <strong>Pearson linear $r$</strong> and <strong>Spearman rank-order $\rho$</strong> across all 21 predictor–outcome pairs. Near-identical magnitudes (<code>r = -0.583</code> vs <code>ρ = -0.585</code> for Sanitation vs. Underweight) prove monotonic gradients rather than outlier leverage artifacts.</li>
+<li><strong>Multiple Testing Control:</strong> Applied <strong>Benjamini–Hochberg False Discovery Rate (FDR)</strong> adjustment across all 21 tests; 19/21 pairs remain highly significant (<code>q &lt; 0.01</code>).</li>
+<li><strong>Multicollinearity Check (VIF):</strong> Variance Inflation Factors across the 7 predictors stay within <strong><code>1.19</code> to <code>2.50</code></strong> (well below <code>5.0</code>), proving predictors carry distinct variance without numerical instability.</li>
+<li><strong>Dimensionality Reduction (PCA):</strong> Eigen-decomposition under <strong>Kaiser Criterion ($\lambda &gt; 1.0$)</strong> selects 2 orthogonal components capturing <strong>62.70% of total variance</strong>:</li>
+<li><strong>PC1 (39.31%):</strong> <em>Socioeconomic Infrastructure Axis</em> (Female literacy <code>-0.521</code>, Sanitation <code>-0.484</code>, Early marriage <code>+0.438</code>).</li>
+<li><strong>PC2 (23.39%):</strong> <em>Clinical Healthcare Delivery Axis</em> (Institutional births <code>-0.562</code>, Child anaemia <code>-0.502</code>, Improved water <code>-0.451</code>, 4+ ANC <code>-0.403</code>).</li>
+</ul>
+<hr />
+<h2 id="5-dashboard-visualizations-clear-purpose-criteria-4">5. Dashboard Visualizations &amp; Clear Purpose (Criteria 4)</h2>
+<p>Every chart in BOTH our <strong>Instant Vercel Dashboard</strong> (<code>index.html</code>) and <strong>Native Streamlit App</strong> (<code>dashboard/app.py</code>) serves a specific analytical decision:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dashboard View / Visual</th>
+<th style="text-align: left;">Purpose &amp; Decision Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>KPI Summary Cards + Global State Filter</strong></td>
+<td style="text-align: left;">Immediately compares national vs. any filtered state's triad burden, Socioeconomic Vulnerability Index, and Sanitation–Water Gap.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Triad Distribution Boxplots &amp; Histograms</strong></td>
+<td style="text-align: left;">Reveals distribution spread, skewness (<code>+0.54</code> right skew in wasting), and extreme outlier hotspots retained for targeting.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Side-by-Side Stunting vs. Wasting Choropleth Map</strong></td>
+<td style="text-align: left;">Proves the <strong>Stunting–Wasting Duality</strong> visually across 637 districts without API keys (<code>588</code> direct name + <code>49</code> Census code matches).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ranked State Bar Charts</strong></td>
+<td style="text-align: left;">Exposes the wealth paradox: industrialized states (Gujarat <code>26.1%</code>, Maharashtra <code>25.8%</code>) lead in wasting while Gangetic states lead in stunting.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Interactive District Explorer + CSV Export</strong></td>
+<td style="text-align: left;">Lets administrators search any of the 706 districts, sort by vulnerability indices, and export filtered target lists.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Bivariate Scatter + OLS Studio</strong></td>
+<td style="text-align: left;">Demonstrates linear slopes &amp; Pearson $r$ live (e.g., Sanitation vs. Underweight <code>r = -0.583</code> vs. Water Paradox <code>r = -0.037</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pearson / Spearman 10×10 Heatmap</strong></td>
+<td style="text-align: left;">Separates protective levers (blue) from vulnerability drivers (red) and confirms stunting–wasting independence (<code>r = +0.224</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PCA Scree Plot + 2D Biplot</strong></td>
+<td style="text-align: left;">Visualizes dimensionality compression (<code>62.70%</code> variance) and district clustering in socioeconomic vs. clinical space.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-five-meaningful-insights-practical-recommendations-criteria-5">6. Five+ Meaningful Insights &amp; Practical Recommendations (Criteria 5)</h2>
+<h3 id="six-core-insights-supported-by-exact-data">Six Core Insights (Supported by Exact Data)</h3>
+<ol>
+<li><strong>The Stunting–Wasting Geographic Duality (<code>r = +0.224</code>, shared variance <code>R² &lt; 5%</code>):</strong> Chronic stunting concentrates in eastern/northern states (Meghalaya <code>42.98%</code>, Bihar <code>42.59%</code>, Jharkhand <code>40.20%</code>, UP <code>39.63%</code>), while acute wasting peaks in western states (Gujarat <code>26.14%</code>, Maharashtra <code>25.80%</code>). <em>Relates to Problem:</em> Economic industrialization does not automatically eliminate acute wasting; uniform policy fails both regions.</li>
+<li><strong>Improved Sanitation is the Strongest Protective Environmental Lever (<code>r = -0.583</code> Underweight, <code>-0.503</code> Stunting, <code>q &lt; 1e-63</code>):</strong> Open defecation drives subclinical environmental enteropathy, impairing intestinal nutrient absorption even when calories are consumed.</li>
+<li><strong>Female Literacy Protects Across Every Malnutrition Metric (<code>r = -0.545</code> Underweight, <code>-0.539</code> Stunting):</strong> Educated mothers adopt better infant feeding practices, hygiene, and timely medical care while delaying early marriage.</li>
+<li><strong>Early Marriage Triggers Intergenerational Growth Failure (<code>r = +0.481</code> Underweight, <code>+0.428</code> Stunting):</strong> Adolescent childbearing (&lt;18 years) produces low-birthweight infants. Combining early marriage and literacy into our <strong>Socioeconomic Vulnerability Index</strong> achieves <strong><code>r = +0.583</code></strong> with underweight.</li>
+<li><strong>The "Water Access Paradox" (<code>r = -0.037</code> with Stunting, <code>p = 0.324</code>):</strong> Improved water access shows near-zero correlation because of a <strong>statistical ceiling effect</strong> (median <code>97.0%</code>, IQR <code>7.2%</code>) and <strong>measurement decoupling</strong> (physical tap proximity ≠ microbial safety at point of drinking).</li>
+<li><strong>Healthcare Access vs. Preventive Continuity Gap (PCA <code>62.70%</code> Variance):</strong> While institutional births average <strong>88.71%</strong>, 4+ ANC visits average only <strong>60.47%</strong>—a <strong>28.2 percentage-point Maternal Care Gap</strong> leaving <strong>65.81%</strong> of children anaemic (<code>r = +0.403</code> with underweight).</li>
+</ol>
+<h3 id="five-practical-recommendations-supported-by-analysis">Five Practical Recommendations Supported by Analysis</h3>
+<ol>
+<li><strong>Regionally Bifurcate POSHAN 2.0 Protocols:</strong> Deploy <strong>Acute Wasting Management</strong> (CMAM, therapeutic feeds, diarrhea/IYCF programs) across western corridors (Gujarat, Maharashtra), while prioritizing <strong>Chronic Stunting Convergence</strong> (WASH, maternal nutrition, schooling) in Bihar, UP, Jharkhand, and Meghalaya.</li>
+<li><strong>Converge Swachh Bharat (SBM-G) with Anganwadi Monitoring:</strong> Prioritize active toilet utilization and fecal-sludge containment in districts where the <strong>Sanitation–Water Gap exceeds 30 percentage points</strong> (<code>r = +0.507</code> with Underweight).</li>
+<li><strong>Incentivize Girls' Secondary Education (Class 10+) in High Early-Marriage Belts:</strong> Align <em>Beti Bachao Beti Padhao</em> cash transfers to secondary completion to delay pregnancy beyond age 18 and lift female literacy.</li>
+<li><strong>Shift Jal Jeevan Mission KPIs to Point-of-Use Microbial Testing:</strong> Move from counting tap infrastructure (<code>97%</code> median) to household coliform testing and safe-storage chlorination.</li>
+<li><strong>Close the 4+ Antenatal Care Gap Early:</strong> Use ASHA/Anganwadi outreach to link institutional-delivery incentives (JSY/PMMVY) with first-trimester ANC registration and Iron–Folic Acid adherence.</li>
+</ol>
+<hr />
+<h2 id="7-grand-finale-qa-defense-bank-5-min-rapid-responses-for-any-team-member">7. Grand Finale Q&amp;A Defense Bank (5-Min Rapid Responses for Any Team Member)</h2>
+<ol>
+<li><strong>Q: Why didn't you remove the 123 IQR outliers?</strong><br />
+<em>A:</em> In public health surveillance, extreme values aren't sensor errors—they are genuine emergencies verified against MoHFW factsheets (e.g., Karimganj 48.0% wasting; Pashchimi Singhbhum 60.6% stunting). Deleting them blinds policymakers to vulnerable districts. Moreover, non-parametric Spearman correlations (<code>ρ = -0.585</code>) match Pearson (<code>r = -0.583</code>), proving our conclusions aren't distorted by outliers.</li>
+<li><strong>Q: Why does Gujarat rank #1 worst in wasting despite high GDP?</strong><br />
+<em>A:</em> Wasting reflects acute infant feeding gaps (delayed complementary feeding, low dietary diversity), maternal low BMI in rural/tribal pockets, and seasonal diarrheal spikes—showing economic growth alone cannot solve acute pediatric wasting.</li>
+<li><strong>Q: Are you saying clean drinking water doesn't reduce stunting (<code>r = -0.037</code>)?</strong><br />
+<em>A:</em> No! The zero linear correlation comes from a <strong>ceiling effect</strong> (<code>97.0%</code> median district coverage leaves almost no variance) and <strong>measurement limits</strong> (NFHS measures tap proximity, not household bacterial contamination).</li>
+<li><strong>Q: How did you prevent data leakage in feature engineering?</strong><br />
+<em>A:</em> Our target-derived <code>nutritional_burden_index</code> is strictly tagged <code>_descriptive_only</code> and quarantined from predictive inputs. Z-scores and PCA loadings were computed solely on the 7 predictor columns (<code>X</code>).</li>
+<li><strong>Q: Can you claim sanitation <em>causes</em> lower malnutrition?</strong><br />
+<em>A:</em> No—because NFHS-5 is cross-sectional and district-aggregated, we strictly state <strong>associations</strong> to avoid the <strong>ecological fallacy</strong>, though clinical trials confirm sanitation prevents environmental enteropathy.</li>
+<li><strong>Q: Why unweighted district means instead of population-weighted national prevalence?</strong><br />
+<em>A:</em> Because each district is an independent administrative unit where District Magistrates execute POSHAN budgets; equal weighting evaluates administrative equity rather than letting mega-cities dominate.</li>
+<li><strong>Q: Why keep 2 PCA components instead of 3?</strong><br />
+<em>A:</em> Under the <strong>Kaiser criterion ($\lambda &gt; 1.0$)</strong>, PC1 ($\lambda = 2.75$, <code>39.31%</code>) and PC2 ($\lambda = 1.64$, <code>23.39%</code>) capture <code>62.70%</code> variance cleanly into Socioeconomic Infrastructure vs. Clinical Delivery, while PC3 drops below <code>1.0</code>.</li>
+<li><strong>Q: Are female literacy and sanitation multicollinear?</strong><br />
+<em>A:</em> No—their Variance Inflation Factors (<code>VIF = 2.45</code> and <code>2.50</code>) sit well below the critical <code>5.0</code> threshold, proving each supplies independent explanatory power.</li>
+</ol>
+<hr />
+<h2 id="8-pre-finale-laptop-readiness-checklist">8. Pre-Finale Laptop &amp; Readiness Checklist</h2>
+<ol>
+<li><strong>Primary Live Dashboard (Local Native Python):</strong> Open PowerShell in <code>D:\DAV NIErnaya\dashboard</code> and run <code>streamlit run app.py</code> 15 minutes before entering the hall so all charts &amp; the full <code>637/641</code> GeoJSON map are cached in browser memory.</li>
+<li><strong>Zero-Lag Instant Backup Dashboard:</strong> Open <code>D:\DAV NIErnaya\index.html</code> (works even without running Python!) or the Vercel URL <code>https://study-of-children-malnutrition-tria-six.vercel.app</code>.</li>
+<li><strong>Presentation Deck Ready:</strong> Keep <code>03_Final_Report\NIErnaya_Phase2_Presentation_Deck.pptx</code> (or <code>.html</code>) open in Alt-Tab next to your browser dashboard for instant 1-second switching during the 10-minute demo.</li>
+<li><strong>Raw &amp; Cleaned Code Ready:</strong> Keep <code>data/processed/nfhs5_india_district_child_malnutrition_factual.csv</code>, <code>02_Analysis_Outputs/06_Final_Data/main_nfhs5_engineered.csv</code>, and <code>scripts/NIErnaya_Phase2_Master_Pipeline.py</code> ready if the jury inspects source files.</li>
+</ol>
+</body>
+</html>

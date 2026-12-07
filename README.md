@@ -26,7 +26,8 @@ D:\DAV NIErnaya
 │   ├── 06_Final_Data/           # Clean conservative CSV & engineered dataset (18 columns)
 │   └── 07_Indicator_Inventory/  # Domain classification and candidate prioritization
 │
-├── 03_Final_Report/             # Phase 2 submission deliverables & presentation suite
+├── 03_Final_Report/             # Phase 2 & Phase 3 submission deliverables & defense suite
+│   ├── NIErnaya_Phase3_Grand_Finale_Master_Guide.pdf # 15-min Phase 3 demo script, team cheat sheet & Q&A bank
 │   ├── NIErnaya_Phase2_Final_Technical_Report.pdf   # 14-page formal peer-grade technical report
 │   ├── NIErnaya_Phase2_Presentation_Guide_and_Speaker_Notes.pdf # 39-page master presentation guide & encyclopedic glossary
 │   ├── NIErnaya_Phase2_Presentation_Deck.pptx       # 18-slide 16:9 widescreen PowerPoint deck
@@ -34,8 +35,8 @@ D:\DAV NIErnaya
 │   └── NIErnaya_Phase2_Presentation_Speaker_Notes.md # Slide-by-slide 10–12 min script & jury Q&A
 │
 ├── dashboard/                   # Interactive Streamlit Health Intelligence Application
-│   ├── app.py                   # Multi-page dashboard with auto-preloaded district microdata
-│   ├── index.html               # WebAssembly Stlite client-side browser runner
+│   ├── app.py                   # Multi-page dashboard with auto-preloaded district microdata & Insights tab
+│   ├── index.html               # Instant client-side Plotly dashboard (mirror of root index.html)
 │   ├── README.md                # Local setup instructions
 │   └── requirements.txt         # Lightweight dashboard dependencies
 │

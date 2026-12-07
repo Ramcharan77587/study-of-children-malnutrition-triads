@@ -1,7 +1,11 @@
 # Vercel deployment ignore file
 data/raw/
+data/geo/Districts.geojson
+data/geo/india_district_boundary.geojson
 submission/*.zip
+submission/submission_phase1_factual_data/india_district_boundary.geojson
 .git/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+anaconda_projects/

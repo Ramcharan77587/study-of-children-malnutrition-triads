@@ -410,10 +410,22 @@ else:
     change_df = pd.read_csv(def_change, low_memory=False) if def_change else None
 
 # ----------------------------- Navigation ------------------------------------
+all_states = sorted(df["state_name"].dropna().unique().tolist())
+selected_states = st.sidebar.multiselect(
+    "Filter by State / UT (optional)",
+    options=all_states,
+    default=[],
+    help="Leave empty to analyze all 706 districts nationwide.",
+)
+df_all = df.copy()
+if selected_states:
+    df = df[df["state_name"].isin(selected_states)].copy()
+    st.sidebar.info(f"Filtered: {len(df):,} districts across {len(selected_states)} State(s)/UT(s)")
+
 pages = [
     "National Findings Overview", "Dataset Explorer", "EDA Studio",
-    "PCA Lab", "Supplementary Data", "Geospatial Intelligence",
-    "Methods & Provenance",
+    "PCA Lab", "Geospatial Intelligence", "Insights & Policy Decisions",
+    "Supplementary Data", "Methods & Provenance",
 ]
 page = st.sidebar.radio("Navigate", pages, index=0)
 
@@ -706,6 +718,91 @@ elif page == "Geospatial Intelligence":
     with y:
         st.markdown(f"**Unmatched CSV records ({len(unmatched_csv)})**")
         st.dataframe(unmatched_csv.head(100), use_container_width=True, hide_index=True)
+
+# ============================= INSIGHTS & DECISIONS ==========================
+elif page == "Insights & Policy Decisions":
+    st.title("Insights & Policy Decisions")
+    st.markdown(
+        "Empirical findings from the **706-district NFHS-5 dataset** translated into actionable, multi-sectoral interventions for **SDG 2 (Target 2.2)**."
+    )
+
+    st.markdown("## 1 · Six Key Analytical Insights")
+    insights_data = [
+        (
+            "Insight 1 · The Stunting–Wasting Geographic Duality (r = +0.224)",
+            "Chronic stunting (mean 33.5%, Gangetic & Eastern belt: Meghalaya 43.0%, Bihar 42.6%, Jharkhand 40.2%, UP 39.6%) and acute wasting (mean 18.5%, Western & Central corridor: Gujarat 26.1%, Maharashtra 25.8%) are spatially and statistically decoupled (shared variance R² ≈ 5.0%).",
+            "Treating stunting and wasting as a single uniform burden causes policy mismatch: economic industrialization alone does not eliminate acute wasting."
+        ),
+        (
+            "Insight 2 · Improved Sanitation is the Strongest Protective Environmental Lever (r = -0.583)",
+            "Improved household sanitation correlates strongly negatively with child underweight (r = -0.583, Spearman ρ = -0.585, p < 0.001) and stunting (r = -0.503). Eliminating open defecation interrupts fecal-oral pathogen exposure and environmental enteropathy.",
+            "Sanitation infrastructure directly protects nutrient absorption in the critical first 1,000 days of life."
+        ),
+        (
+            "Insight 3 · Female Literacy is the Leading Socioeconomic Shield (r = -0.545)",
+            "Female literacy demonstrates one of the strongest negative associations with underweight (r = -0.545) and stunting (r = -0.539), while rising female literacy suppresses adolescent marriage rates.",
+            "Educating adolescent girls delays first pregnancy and improves infant dietary diversity, hygiene, and health-seeking behavior."
+        ),
+        (
+            "Insight 4 · Early Marriage Fuels Intergenerational Malnutrition (r = +0.481)",
+            "Women married before age 18 correlates strongly positively with child underweight (r = +0.481) and stunting (r = +0.428). Combining standardized early marriage and literacy into our Socioeconomic Vulnerability Index yields r = +0.583 with underweight.",
+            "Adolescent pregnancy traps undernourished mothers and low-birthweight infants in an intergenerational growth deficit."
+        ),
+        (
+            "Insight 5 · The 'Water Access Paradox' (r = -0.037 with Stunting)",
+            "Improved drinking water shows near-zero linear correlation with stunting (r = -0.037, p = 0.324) despite high clinical importance of clean water. Two causes explain this: a statistical ceiling effect (97.0% national district median, IQR 7.2%) and measurement decoupling (survey measures tap/pump proximity, not point-of-use microbial safety).",
+            "High infrastructure coverage masks household bacterial contamination; counting taps is no longer sufficient."
+        ),
+        (
+            "Insight 6 · District Vulnerability Splits into Two Orthogonal Axes (PCA = 62.7% Variance)",
+            "Standardized PCA (Kaiser λ > 1.0) extracts two uncorrelated factors: PC1 (39.3% variance — Socioeconomic Infrastructure: literacy, sanitation, early marriage) and PC2 (23.4% variance — Clinical Healthcare Delivery: institutional births 88.7% mean vs. 4+ ANC visits 60.5% mean, revealing a 28–31% Maternal Care Gap).",
+            "Facility deliveries alone do not compensate for missed preventive antenatal visits or low household sanitation."
+        ),
+    ]
+    for title, finding, relevance in insights_data:
+        st.markdown(f"""
+        <div class="insight">
+          <strong>{title}</strong><br>
+          <span style="color:#dce6f2;">{finding}</span><br>
+          <span style="color:#7dd3fc; font-size:0.9rem;"><b>Relevance to Problem Statement:</b> {relevance}</span>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("## 2 · Practical Policy & Operational Recommendations")
+    recs = [
+        ("Recommendation 1 · Regionally Differentiated POSHAN 2.0 Protocols", "Deploy acute wasting protocols (Community Management of Acute Malnutrition, RUTF/therapeutic feeding, diarrheal management) across high-wasting western corridors (Gujarat, Maharashtra), while prioritizing long-term stunting interventions (WASH, maternal nutrition, literacy) across the Gangetic belt (Bihar, UP, Jharkhand, Meghalaya)."),
+        ("Recommendation 2 · Converge Swachh Bharat (SBM-G) & Anganwadi Monitoring", "Link district toilet utilization audits and fecal sludge management directly to POSHAN convergence plans in the 176+ high-vulnerability districts where the Sanitation–Water Gap exceeds 30 percentage points."),
+        ("Recommendation 3 · Secondary Education Transfers & Child Marriage Prevention", "Target Beti Bachao Beti Padhao conditional incentives toward Class 10+ retention in high early-marriage belts (Bihar, West Bengal, Jharkhand) to break intergenerational stunting."),
+        ("Recommendation 4 · Shift Jal Jeevan Mission Metrics to Point-of-Use Water Quality", "Supplement tap-connection coverage targets with routine household microbial coliform testing and safe-storage chlorination campaigns."),
+        ("Recommendation 5 · Close the 4+ ANC Antenatal Care Gap", "Replicate JSY institutional-delivery outreach earlier in the first trimester so pregnant women receive all 4+ preventive ANC visits, iron-folic acid prophylaxis (combatting 65.8% child anaemia), and early growth monitoring."),
+    ]
+    for r_title, r_body in recs:
+        st.markdown(f"**{r_title}** — {r_body}")
+
+    st.markdown("## 3 · Engineered Vulnerability Indices & Dataset Limitations")
+    eng_df = df_all.copy()
+    eng_df["Sanitation-Water Gap"] = eng_df["improved_water_pct"] - eng_df["improved_sanitation_pct"]
+    eng_df["Maternal Care Gap"] = eng_df["institutional_births_pct"] - eng_df["anc_4plus_pct"]
+    z_mar = (eng_df["early_marriage_pct"] - eng_df["early_marriage_pct"].mean()) / eng_df["early_marriage_pct"].std()
+    z_lit = (eng_df["female_literacy_pct"] - eng_df["female_literacy_pct"].mean()) / eng_df["female_literacy_pct"].std()
+    eng_df["Socioeconomic Vulnerability Index"] = (z_mar - z_lit) / 2.0
+    if selected_states:
+        eng_view = eng_df[eng_df["state_name"].isin(selected_states)]
+    else:
+        eng_view = eng_df
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Mean Sanitation–Water Gap", f"{eng_view['Sanitation-Water Gap'].mean():.1f} pp")
+    c2.metric("Mean Maternal Care Gap", f"{eng_view['Maternal Care Gap'].mean():.1f} pp")
+    c3.metric("Mean Socioeconomic Vulnerability", f"{eng_view['Socioeconomic Vulnerability Index'].mean():.2f} z")
+
+    st.markdown("""
+    <div class="warning">
+      <b>Key Methodological Limitations:</b><br>
+      1. <b>Cross-sectional ecological design:</b> NFHS-5 district snapshots show strong statistical associations, not individual-level causal proof (avoiding the ecological fallacy).<br>
+      2. <b>Unweighted district averages:</b> State summaries represent equal-weighted administrative district means rather than population-weighted national prevalence.<br>
+      3. <b>Boundary & time-series reconciliation:</b> 65 post-2011 newly created districts lack Census 2011 numeric codes (resolved cleanly via composite State+District name keys in EDA and 99.4% matched in GIS).
+    </div>
+    """, unsafe_allow_html=True)
 
 # ============================= METHODS =======================================
 elif page == "Methods & Provenance":
