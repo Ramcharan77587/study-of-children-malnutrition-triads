@@ -267,7 +267,7 @@ def show_map(geo, data, indicator, geo_district, geo_state, key, basemap_style="
     if matched < total * 0.7:
         st.warning("Less than 70% of GeoJSON features matched. Treat this map as provisional.")
         
-    fig = go.Figure(go.Choroplethmapbox(
+    fig = go.Figure(go.Choroplethmap(
         geojson=geo_out, locations=merged["_join_key"], z=merged[indicator],
         featureidkey="properties._join_key", colorscale="YlOrRd",
         marker_opacity=0.82, marker_line_width=0.35, marker_line_color="#1e293b",
@@ -282,17 +282,17 @@ def show_map(geo, data, indicator, geo_district, geo_state, key, basemap_style="
     
     # Basemap style options: 'open-street-map' or 'white-bg' (100% free, 0 API key required)
     fig.update_layout(
-        mapbox_style=basemap_style,
-        mapbox_zoom=3.2, mapbox_center={"lat": 22.5, "lon": 82.0},
+        map_style=basemap_style,
+        map_zoom=3.2, map_center={"lat": 22.5, "lon": 82.0},
         height=580, margin=dict(l=0, r=0, t=5, b=0),
         paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#dce6f2"),
     )
-    st.plotly_chart(fig, use_container_width=True, key=key)
+    st.plotly_chart(fig, width="stretch", key=key)
     unmatched = merged[merged[indicator].isna()][["_district", "_state"]]
     if len(unmatched) > 0:
         with st.expander(f"View unmatched GeoJSON features ({len(unmatched)})"):
             st.dataframe(unmatched.rename(columns={"_district":"GeoJSON district","_state":"GeoJSON state"}),
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
 
 def data_quality(df):
     report = []
@@ -544,7 +544,7 @@ if page == "National Findings Overview":
         outcome_long["Indicator"] = outcome_long["Indicator"].map(LABELS)
         fig = px.box(outcome_long, x="Indicator", y="Percent", color="Indicator",
                      points="outliers", title="Distribution of district-level nutrition outcomes")
-        st.plotly_chart(chart_theme(fig, 390), use_container_width=True)
+        st.plotly_chart(chart_theme(fig, 390), width="stretch")
 
     st.markdown("## 2 · National district map gallery")
     if geo:
@@ -589,7 +589,7 @@ if page == "National Findings Overview":
         fig = px.box(pred_long, x="Indicator", y="Percent", color="Indicator",
                      title="District-level distribution of contextual indicators")
         fig.update_xaxes(tickangle=-25)
-        st.plotly_chart(chart_theme(fig, 430), use_container_width=True)
+        st.plotly_chart(chart_theme(fig, 430), width="stretch")
 
     st.markdown("## 4 · Statistical relationships")
     corr_cols = [c for c in available_indicators if df[c].notna().sum() >= 3]
@@ -606,7 +606,7 @@ if page == "National Findings Overview":
         corr.columns = [LABELS.get(x,x) for x in corr.columns]
         fig = px.imshow(corr, text_auto=".2f", zmin=-1, zmax=1, color_continuous_scale="RdBu_r",
                         title=f"{corr_mode} correlation across district indicators")
-        st.plotly_chart(chart_theme(fig, 620), use_container_width=True)
+        st.plotly_chart(chart_theme(fig, 620), width="stretch")
         st.caption("Correlation describes association, not causation. Dual Pearson & Spearman screening confirms monotonic robustness.")
         rel = []
         for outcome in OUTCOMES:
@@ -621,7 +621,7 @@ if page == "National Findings Overview":
             rel_df = pd.DataFrame(rel).sort_values(corr_mode, key=lambda x: x.abs(), ascending=False)
             st.markdown("#### Strongest observed associations")
             st.dataframe(rel_df.head(12).style.format({corr_mode:"{:.3f}"}),
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
     else:
         st.info("At least two usable numeric indicators are needed for correlation analysis.")
 
@@ -631,7 +631,7 @@ if page == "National Findings Overview":
         with st.expander(f"Highest 10 districts · {LABELS[ind]}", expanded=(ind=="stunting_pct")):
             hi, lo = top_bottom(df, ind, 10)
             st.dataframe(hi.rename(columns={ind:LABELS[ind]}).style.format({LABELS[ind]:"{:.1f}%"}),
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
 
     st.markdown("## 6 · Data quality snapshot")
     q1,q2,q3 = st.columns(3)
@@ -662,16 +662,16 @@ elif page == "Dataset Explorer":
     m1.metric("Rows × columns", f"{view_df.shape[0]:,} × {view_df.shape[1]:,}")
     m2.metric("Missing analytical cells", f"{int(view_df[available_indicators].isna().sum().sum()):,}")
     m3.metric("Duplicate district–state keys", f"{int(view_df[['state_name', 'district_name']].duplicated().sum()):,}")
-    st.dataframe(view_df, use_container_width=True, height=460)
+    st.dataframe(view_df, width="stretch", height=460)
     st.download_button("Download filtered dataset CSV", view_df.to_csv(index=False).encode("utf-8"),
                        "nfhs5_nie_rnaya_explorer.csv", "text/csv")
     c_qual, c_iqr = st.columns(2)
     with c_qual:
         st.markdown("### Completeness & Uniqueness")
-        st.dataframe(data_quality(df), use_container_width=True, hide_index=True)
+        st.dataframe(data_quality(df), width="stretch", hide_index=True)
     with c_iqr:
         st.markdown("### Phase 2 Outlier Screening (Tukey 1.5×IQR)")
-        st.dataframe(iqr_audit_table(df), use_container_width=True, hide_index=True)
+        st.dataframe(iqr_audit_table(df), width="stretch", hide_index=True)
 
 # ============================= EDA STUDIO ===================================
 elif page == "EDA Studio":
@@ -690,10 +690,10 @@ elif page == "EDA Studio":
     c1,c2 = st.columns(2)
     with c1:
         fig = px.histogram(x, nbins=25, title=f"Distribution · {LABELS[indicator]}", labels={"value":"Percent"})
-        st.plotly_chart(chart_theme(fig,390), use_container_width=True)
+        st.plotly_chart(chart_theme(fig,390), width="stretch")
     with c2:
         fig = px.box(x, points="outliers", title=f"Spread and potential extremes · {LABELS[indicator]}")
-        st.plotly_chart(chart_theme(fig,390), use_container_width=True)
+        st.plotly_chart(chart_theme(fig,390), width="stretch")
 
     st.markdown("### 2 · Bivariate Scatter & Trendline Explorer (Live Proof)")
     eng_eda = compute_engineered_df(df)
@@ -725,7 +725,7 @@ elif page == "EDA Studio":
         x_line = np.array([pair_df[x_col].min(), pair_df[x_col].max()])
         fig_sc.add_trace(go.Scatter(x=x_line, y=slope * x_line + intercept, mode="lines",
                                     name="OLS Trend", line=dict(color="#ef4444", width=2.5)))
-        st.plotly_chart(chart_theme(fig_sc, 430), use_container_width=True)
+        st.plotly_chart(chart_theme(fig_sc, 430), width="stretch")
         k1, k2, k3, k4 = st.columns(4)
         k1.metric("Pearson r", f"{pr:+.3f}")
         k2.metric("Spearman ρ", f"{sr:+.3f}")
@@ -737,15 +737,15 @@ elif page == "EDA Studio":
     a,b=st.columns(2)
     with a:
         st.markdown("**Highest 10**")
-        st.dataframe(hi, use_container_width=True, hide_index=True)
+        st.dataframe(hi, width="stretch", hide_index=True)
     with b:
         st.markdown("**Lowest 10**")
-        st.dataframe(lo, use_container_width=True, hide_index=True)
+        st.dataframe(lo, width="stretch", hide_index=True)
     st.markdown("### 4 · State-wise unweighted district means")
     sm = state_means(df,[indicator]).sort_values(indicator,ascending=False)
     fig=px.bar(sm,x="state_name",y=indicator,title=f"State comparison · mean district {LABELS[indicator]}")
     fig.update_xaxes(tickangle=-60)
-    st.plotly_chart(chart_theme(fig,500),use_container_width=True)
+    st.plotly_chart(chart_theme(fig,500),width="stretch")
     st.caption("Each state value is the unweighted mean of available district observations in that state.")
 
 # ============================= PCA LAB ======================================
@@ -786,12 +786,12 @@ elif page == "PCA Lab":
                 with c_left:
                     fig = px.bar(scree_df, x="Component", y="Variance (%)", text_auto=".1f",
                                  title="Explained variance by principal component (%)")
-                    st.plotly_chart(chart_theme(fig, 360), use_container_width=True)
+                    st.plotly_chart(chart_theme(fig, 360), width="stretch")
                 with c_right:
                     fig_eig = px.line(scree_df, x="Component", y="Eigenvalue (λ)", markers=True,
                                       title="Kaiser Scree Plot (retain components with λ > 1.0)")
                     fig_eig.add_hline(y=1.0, line_dash="dash", line_color="#ef4444", annotation_text="Kaiser λ = 1.0")
-                    st.plotly_chart(chart_theme(fig_eig, 360), use_container_width=True)
+                    st.plotly_chart(chart_theme(fig_eig, 360), width="stretch")
                 if scores.shape[1] >= 2:
                     score_df = pd.DataFrame({
                         "PC1": scores[:, 0], "PC2": scores[:, 1],
@@ -805,11 +805,11 @@ elif page == "PCA Lab":
                     fig = px.scatter(score_df, x="PC1", y="PC2", color=color_col, color_continuous_scale="YlOrRd",
                                      hover_name="District", hover_data=["State"],
                                      title="District observations in PC1–PC2 space (colored by Stunting %)")
-                    st.plotly_chart(chart_theme(fig, 450), use_container_width=True)
+                    st.plotly_chart(chart_theme(fig, 450), width="stretch")
                 loadings = pd.DataFrame(model.components_.T, index=[LABELS.get(c, c) for c in pca_cols],
                                         columns=[f"PC{i+1}" for i in range(len(pca_cols))])
                 st.markdown("### Component loadings")
-                st.dataframe(loadings.style.format("{:.3f}"), use_container_width=True)
+                st.dataframe(loadings.style.format("{:.3f}"), width="stretch")
                 st.caption("PC1 reflects Socioeconomic Infrastructure (literacy, sanitation, early marriage); PC2 reflects Clinical Healthcare Delivery (institutional births, 4+ ANC visits).")
     except Exception as e:
         st.error(f"PCA could not be run in this environment: {e}")
@@ -822,18 +822,18 @@ elif page == "Supplementary Data":
     if india_df is not None:
         st.markdown("### India.csv")
         st.write(f"{len(india_df):,} rows × {len(india_df.columns):,} columns")
-        st.dataframe(india_df.head(100),use_container_width=True)
+        st.dataframe(india_df.head(100),width="stretch")
     else:
         st.info("Upload India.csv in the sidebar if it has a clearly justified role in your analysis.")
     if change_df is not None:
         st.markdown("### India_Change.csv")
         st.write(f"{len(change_df):,} rows × {len(change_df.columns):,} columns")
-        st.dataframe(change_df.head(100),use_container_width=True)
+        st.dataframe(change_df.head(100),width="stretch")
     else:
         st.info("Upload India_Change.csv only if you are making a defensible comparison across survey rounds or periods.")
     if metadata is not None:
         st.markdown("### Indicator metadata dictionary")
-        st.dataframe(metadata,use_container_width=True)
+        st.dataframe(metadata,width="stretch")
     else:
         st.info("Upload the metadata dictionary to display source definitions.")
 
@@ -908,10 +908,10 @@ elif page == "Geospatial Intelligence":
     with x:
         st.markdown(f"**Unmatched GeoJSON features ({len(unmatched_geo)})**")
         st.dataframe(unmatched_geo.rename(columns={"_district": "GeoJSON district", "_state": "GeoJSON state"}),
-                     use_container_width=True, hide_index=True)
+                     width="stretch", hide_index=True)
     with y:
         st.markdown(f"**Unmatched CSV records ({len(unmatched_csv)})**")
-        st.dataframe(unmatched_csv.head(100), use_container_width=True, hide_index=True)
+        st.dataframe(unmatched_csv.head(100), width="stretch", hide_index=True)
 
 # ============================= INSIGHTS & DECISIONS ==========================
 elif page == "Insights & Policy Decisions":
@@ -1033,7 +1033,7 @@ elif page == "Project Outcomes & Demo Script":
         {"Time": "06:45 – 08:00", "Screen to Show": "PCA Lab (Kaiser Scree + Biplot)", "What Every Member Must Say": "Show PCA strictly on 7 predictors (no target leakage): 2 Kaiser components explain 62.7% variance — PC1 Socioeconomic Infrastructure (39.3%) & PC2 Clinical Delivery (23.4%)."},
         {"Time": "08:00 – 10:00", "Screen to Show": "Insights & Policy Decisions (+ Sidebar State Filter)", "What Every Member Must Say": "Filter a target state live (e.g. Bihar or Gujarat), summarize the 6 insights and 5 policy recommendations (POSHAN 2.0 bifurcation, SBM-G convergence, Class 10+ education, Jal Jeevan quality testing, 4+ ANC gap)."},
     ])
-    st.dataframe(demo_steps, use_container_width=True, hide_index=True)
+    st.dataframe(demo_steps, width="stretch", hide_index=True)
 
     st.markdown("## 3 · Five-Minute Jury Q&A Defense Cheat Sheet")
     qa_pairs = [
@@ -1067,7 +1067,7 @@ elif page == "Methods & Provenance":
     - Unmatched geographic features are shown as unmatched, not converted to zero.
     """)
     st.markdown("### Current dataset audit")
-    st.dataframe(data_quality(df),use_container_width=True,hide_index=True)
+    st.dataframe(data_quality(df),width="stretch",hide_index=True)
     st.markdown("### Geographic matching")
     st.write("The map join uses normalized `state_name + district_name` in the CSV and the selected state and district properties in GeoJSON. Always inspect match counts and unmatched examples before interpreting maps.")
     st.markdown("### Interpretation")
