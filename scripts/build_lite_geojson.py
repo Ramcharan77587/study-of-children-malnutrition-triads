@@ -96,6 +96,10 @@ def main():
 
         out_props = {
             "id": str(idx),
+            "Dist_name": props.get("Dist_name") or props.get("DISTRICT") or "",
+            "ST_NM": props.get("ST_NM") or "",
+            "ST_CEN_CD": props.get("ST_CEN_CD"),
+            "DT_CEN_CD": props.get("DT_CEN_CD"),
             "d": props.get("Dist_name") or props.get("DISTRICT") or "",
             "s": props.get("ST_NM") or "",
             "m": match_type or "unmatched",

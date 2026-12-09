@@ -460,7 +460,11 @@ available_indicators = [c for c in INDICATORS if c in df.columns]
 if geo_file:
     geo = get_geojson(geo_file)
 else:
-    def_geo = resolve_local(["data/geo/Districts.geojson", "data/geo/india_district_boundary.geojson"])
+    def_geo = resolve_local([
+        "data/geo/districts_lite.geojson",
+        "data/geo/Districts.geojson",
+        "data/geo/india_district_boundary.geojson",
+    ])
     geo = None
     if def_geo:
         try:
